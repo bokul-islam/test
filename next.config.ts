@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
-const isPages =
-  process.env.GITHUB_PAGES === "true" || process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+// Static-export output (with the /test base path) is only for GitHub Pages.
+// On Vercel the app must build as a normal Next.js site at the root, even
+// though the storefront runs in static/catalog mode by default — see
+// src/lib/static-mode.ts.
+const isPages = process.env.GITHUB_PAGES === "true";
 
 const nextConfig: NextConfig = {
   images: {
